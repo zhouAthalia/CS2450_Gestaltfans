@@ -62,8 +62,9 @@ body {
   cursor: pointer;
 }
 
-/* Replace the original absolute-positioned checkbox styling for saved tasks. */
-.saved-task-row .task-check {
+/* Use the same custom checkbox for saved tasks and regular task rows. */
+.saved-task-row .task-check,
+.columns .task-check {
   position: static;
   flex: 0 0 56px;
   width: 56px;
@@ -78,7 +79,8 @@ body {
   cursor: pointer;
 }
 
-.saved-task-row .task-check::after {
+.saved-task-row .task-check::after,
+.columns .task-check::after {
   content: "✓";
   color: var(--white);
   font-size: 42px;
@@ -87,11 +89,13 @@ body {
   opacity: 0;
 }
 
-.saved-task-row .task-check:checked {
+.saved-task-row .task-check:checked,
+.columns .task-check:checked {
   background: var(--finish-on);
 }
 
-.saved-task-row .task-check:checked::after {
+.saved-task-row .task-check:checked::after,
+.columns .task-check:checked::after {
   opacity: 1;
 }
 
@@ -867,7 +871,7 @@ body {
   margin-bottom: 16px;
 }
 
-.columns .task-check { flex: 0 0 32px; width: 32px; height: 32px; }
+.columns .task-check { flex: 0 0 40px; width: 40px; height: 40px; }
 .columns .row-label  { transform: none; font-size: 20px; }
 .columns .star       { transform: none; width: 24px; height: 22px; }
 
@@ -914,9 +918,8 @@ body {
   padding: 0 24px;
 }
 
-/* Keep saved-task checkboxes a sensible size inside .columns */
-.columns .saved-task-row .task-check { flex: 0 0 40px; width: 40px; height: 40px; }
-.columns .saved-task-row .task-check::after { font-size: 28px; }
+/* Keep checkmarks a sensible size inside .columns */
+.columns .task-check::after { font-size: 28px; }
 
 /* ---------- Home: task bubbles ---------- */
 
@@ -972,12 +975,15 @@ body {
   color: var(--black);
   font: inherit;
   text-align: left;
-  cursor: pointer;
+  cursor: default;
 }
 
-.saved-note-card:hover,
-.saved-note-card:focus-visible {
+.saved-note-card:hover {
   background: var(--accent);
+}
+
+.saved-note-actions {
+  align-self: flex-end;
 }
 
 .saved-note-title {

@@ -252,10 +252,71 @@ function initializeAddNotePage() {
 //render all saved notes on the Notes page
 function initializeNotesPage() {
     const noteList = document.querySelector("#note-list");
-    if (!noteList) return;
+    const categoryList = document.querySelector("#note-category-list");
+    if (!noteList && !categoryList) return;
 
-    const notes = loadNotes();
-    //remove placeholder notes from HTML before adding saved notes
+    if (categoryList) {
+        categoryList.replaceChildren();
+        const categories = loadCategories();
+
+        if (categories.length === 0) {
+            const empty = document.createElement("p");
+            empty.className = "category-empty";
+            empty.textContent = "No categories have been added yet.";
+            categoryList.appendChild(empty);
+        }
+
+        categories.forEach((category) => {
+            const card = document.createElement("div");
+            card.className = "saved-category-card";
+
+            const name = document.createElement("span");
+            name.className = "saved-category-name";
+            name.textContent = category.name;
+
+            const actions = document.createElement("div");
+            actions.className = "saved-item-actions";
+
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.className = "item-action item-action--edit";
+            editButton.textContent = "Edit";
+            editButton.addEventListener("click", () => {
+                window.location.href = `add-category-note.html?id=${encodeURIComponent(category.id)}`;
+            });
+
+            const removeButton = document.createElement("button");
+            removeButton.type = "button";
+            removeButton.className = "item-action item-action--remove";
+            removeButton.textContent = "Remove";
+            removeButton.addEventListener("click", () => {
+                if (!window.confirm(`Remove the category “${category.name}”?`)) return;
+
+                saveCategories(loadCategories().filter(
+                    (savedCategory) => savedCategory.id !== category.id
+                ));
+                saveTasks(loadTasks().map((task) => ({
+                    ...task,
+                    categories: Array.isArray(task.categories)
+                        ? task.categories.filter((name) => name !== category.name)
+                        : []
+                })));
+                saveNotes(loadNotes().map((note) => ({
+                    ...note,
+                    categories: Array.isArray(note.categories)
+                        ? note.categories.filter((name) => name !== category.name)
+                        : []
+                })));
+                initializeNotesPage();
+            });
+
+            actions.append(editButton, removeButton);
+            card.append(name, actions);
+            categoryList.appendChild(card);
+        });
+    }
+
+    if (!noteList) return;
     noteList.replaceChildren();
 
     if (new URLSearchParams(window.location.search).has("saved")) {
@@ -263,25 +324,19 @@ function initializeNotesPage() {
         confirmation.className = "note-confirmation";
         confirmation.textContent = "Note saved successfully!";
         noteList.appendChild(confirmation);
-    } 
+    }
 
+    const notes = loadNotes();
     if (notes.length === 0) {
         const empty = document.createElement("p");
         empty.className = "note-empty";
         empty.textContent = "No notes have been added yet.";
         noteList.appendChild(empty);
-        return;
     }
 
     notes.forEach((note) => {
-        //each note gets button to be clicked for editing
-        const card = document.createElement("button");
-        card.type = "button";
+        const card = document.createElement("article");
         card.className = "saved-note-card";
-        card.addEventListener("click", () => {
-            //pass note id in the IRL so the edit form knows which note to load
-            window.location.href = `add-note.html?id=${encodeURIComponent(note.id)}`;
-        });
 
         const title = document.createElement("span");
         title.className = "saved-note-title";
@@ -291,10 +346,9 @@ function initializeNotesPage() {
         if (note.details) {
             const details = document.createElement("span");
             details.className = "saved-note-details";
-            //keep full details in localStorage, but only show preview on Notes page
             details.textContent = note.details.length > NOTE_PREVIEW_LIMIT
-            ? `${note.details.slice(0, NOTE_PREVIEW_LIMIT).trimEnd()}…`
-            : note.details;
+                ? `${note.details.slice(0, NOTE_PREVIEW_LIMIT).trimEnd()}…`
+                : note.details;
             card.appendChild(details);
         }
 
@@ -305,6 +359,29 @@ function initializeNotesPage() {
             card.appendChild(category);
         }
 
+        const actions = document.createElement("div");
+        actions.className = "saved-item-actions saved-note-actions";
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.className = "item-action item-action--edit";
+        editButton.textContent = "Edit";
+        editButton.addEventListener("click", () => {
+            window.location.href = `add-note.html?id=${encodeURIComponent(note.id)}`;
+        });
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "item-action item-action--remove";
+        removeButton.textContent = "Remove";
+        removeButton.addEventListener("click", () => {
+            if (!window.confirm(`Remove the note “${note.title}”?`)) return;
+            saveNotes(loadNotes().filter((savedNote) => savedNote.id !== note.id));
+            initializeNotesPage();
+        });
+
+        actions.append(editButton, removeButton);
+        card.appendChild(actions);
         noteList.appendChild(card);
     });
 }
@@ -502,6 +579,13 @@ function initializeTaskPage() {
                         : []
                 }));
                 saveTasks(updatedTasks);
+                const updatedNotes = loadNotes().map((note) => ({
+                    ...note,
+                    categories: Array.isArray(note.categories)
+                        ? note.categories.filter((name) => name !== category.name)
+                        : []
+                }));
+                saveNotes(updatedNotes);
                 clearTaskPageConfirmationParams();
                 initializeTaskPage();
             });
@@ -705,10 +789,21 @@ function initializeAddCategoryPage() {
                     : []
             }));
             saveTasks(updatedTasks);
+
+            const updatedNotes = loadNotes().map((note) => ({
+                ...note,
+                categories: Array.isArray(note.categories)
+                    ? note.categories.map((noteCategory) =>
+                        noteCategory === categoryToEdit.name ? category.name : noteCategory
+                    )
+                    : []
+            }));
+            saveNotes(updatedNotes);
         }
 
-        //return to actual tasks page after saving the category
-        window.location.href = `tasks_page.html?${categoryToEdit ? "categoryUpdated=1" : "categoryAdded=1"}`;
+        const isNotesPage = window.location.pathname.endsWith("add-category-note.html");
+        const destination = isNotesPage ? "notes_page.html" : "tasks_page.html";
+        window.location.href = `${destination}?${categoryToEdit ? "categoryUpdated=1" : "categoryAdded=1"}`;
     });
 }
 
