@@ -807,7 +807,116 @@ function initializeAddCategoryPage() {
     });
 }
 
+//format a yyyy-mm-dd string as MM/DD/YYYY for the home screen
+function formatShortDate(isoDate) {
+    const [year, month, day] = isoDate.split("-");
+    return `${month}/${day}/${year}`;
+}
+
+//render saved tasks on the home screen as grouped bubbles
+function renderHomeTasks() {
+    const homeList = document.querySelector("#home-task-list");
+    if (!homeList) return;
+
+    homeList.replaceChildren();
+    const tasks = loadTasks();
+
+    if (tasks.length === 0) {
+        const group = document.createElement("div");
+        group.className = "task-group";
+
+        const empty = document.createElement("p");
+        empty.className = "home-task-empty";
+        empty.append("No tasks yet. ");
+        const link = document.createElement("a");
+        link.href = "add-task.html";
+        link.textContent = "Add your first task!";
+        empty.appendChild(link);
+
+        group.appendChild(empty);
+        homeList.appendChild(group);
+        return;
+    }
+
+    //build one checkbox row for a task; changes are saved straight to localStorage
+    function buildTaskRow(task) {
+        const row = document.createElement("label");
+        row.className = "row";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "task-check";
+        checkbox.checked = Boolean(task.completed);
+
+        const label = document.createElement("span");
+        label.className = "row-label";
+        label.textContent = task.title;
+        label.classList.toggle("completed-task", Boolean(task.completed));
+
+        const stars = document.createElement("span");
+        stars.className = "home-task-stars";
+        stars.setAttribute("aria-label", `Difficulty: ${task.difficulty || 0} out of 5`);
+        for (let index = 0; index < 5; index++) {
+            const star = document.createElement("span");
+            star.textContent = "★";
+            star.className = index < (Number(task.difficulty) || 0) ? "filled" : "";
+            stars.appendChild(star);
+        }
+
+        checkbox.addEventListener("change", () => {
+            //reload so a change made in another tab is not overwritten
+            const allTasks = loadTasks();
+            const saved = allTasks.find((item) => item.id === task.id);
+            if (saved) saved.completed = checkbox.checked;
+            saveTasks(allTasks);
+            label.classList.toggle("completed-task", checkbox.checked);
+        });
+
+        row.append(checkbox, label, stars);
+        return row;
+    }
+
+    //add a titled bubble of tasks (skips empty groups)
+    function addGroup(heading, groupTasks, showDates) {
+        if (groupTasks.length === 0) return;
+
+        const group = document.createElement("div");
+        group.className = "task-group";
+
+        const headingEl = document.createElement("p");
+        headingEl.className = "text";
+        headingEl.textContent = heading;
+        group.appendChild(headingEl);
+
+        let lastDate = null;
+        groupTasks.forEach((task) => {
+            //print each due date once above the tasks that share it
+            if (showDates && task.dueDate !== lastDate) {
+                const dateEl = document.createElement("p");
+                dateEl.className = "text";
+                dateEl.textContent = formatShortDate(task.dueDate);
+                group.appendChild(dateEl);
+                lastDate = task.dueDate;
+            }
+            group.appendChild(buildTaskRow(task));
+        });
+
+        homeList.appendChild(group);
+    }
+
+    const byDate = (a, b) => a.dueDate.localeCompare(b.dueDate);
+    const open = tasks.filter((task) => !task.completed);
+    const done = tasks.filter((task) => task.completed);
+
+    //tasks with a due date go first, soonest on top
+    addGroup("Due soon:", open.filter((task) => task.dueDate).sort(byDate), true);
+    addGroup("No due date:", open.filter((task) => !task.dueDate), false);
+    addGroup("Completed:", done, false);
+}
+
 function initializeHomePage() {
+    renderHomeTasks();
+
     const homeNotes = document.querySelector("#home-note-list");
     if (!homeNotes) return;
 
