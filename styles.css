@@ -11,7 +11,7 @@
   --feed: #fff;
   --star: #b3262e;
   --line: #e4e4e4;
-  --finish-off: #d2d2d2;
+  --finish-off: #9edfbd;
   --finish-on: #ABDFC4;
   --toast: #ABDFC4;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -921,7 +921,7 @@ body {
 .filter-bar + .columns { min-height: calc(100vh - 190px); } */
 
 /* Padding wrapper for plain rows (notes page) */
-.col-body { padding: 0 24px; }
+.col-body { padding: 24px 24px; }
 
 /* app.js fills these lists, so let them flow instead of sitting at fixed spots */
 .columns .task-list,
@@ -930,7 +930,7 @@ body {
   width: auto;
   height: auto;
   overflow: visible;
-  padding: 0 24px;
+  padding: 24px 24px;
 }
 
 /* Keep checkmarks a sensible size inside .columns */
@@ -1006,6 +1006,16 @@ body {
   overflow-wrap: anywhere;
 }
 
+.saved-note-difficulty {
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: #bdbdbd;
+}
+
+.saved-note-difficulty .filled {
+  color: var(--star);
+}
+
 .saved-note-details,
 .saved-note-category {
   font-size: 18px;
@@ -1036,7 +1046,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--white);
+  background: var(#ffe1e1);
   border: 2px solid var(--black);
   border-radius: 10px;
   color: var(--black);
@@ -1050,11 +1060,12 @@ body {
 .exit-btn span {
   font-size: 32px;
   line-height: 1;
+
 }
 
 .exit-btn:hover,
 .exit-btn:focus-visible {
-  background: #ffe1e1;
+  background: #e71515;
 }
 
 /* ---------- Home: saved tasks inside the task bubbles ---------- */
