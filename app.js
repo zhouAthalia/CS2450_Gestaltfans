@@ -807,6 +807,40 @@ function initializeAddCategoryPage() {
     });
 }
 
+function initializeHomePage() {
+    const homeNotes = document.querySelector("#home-note-list");
+    if (!homeNotes) return;
+
+    homeNotes.replaceChildren();
+    const notes = loadNotes();
+
+    if (notes.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "note-empty";
+        empty.textContent = "No notes have been added yet.";
+        homeNotes.appendChild(empty);
+        return;
+    }
+
+    //newest notes first
+    [...notes].reverse().forEach((note) => {
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        cell.style.position = "static";      // stack inside the container
+        cell.style.marginBottom = "16px";    // space between notes
+        const categories = Array.isArray(note.categories) && note.categories.length > 0
+            ? ` (${note.categories.join(", ")})`
+            : "";
+        cell.textContent = `${note.title}${categories}`;
+        cell.style.cursor = "pointer";
+        //clicking a note opens it in the edit form
+        cell.addEventListener("click", () => {
+            window.location.href = `add-note.html?id=${encodeURIComponent(note.id)}`;
+        });
+        homeNotes.appendChild(cell);
+    });
+}
+
 function initializeApp() {
     initializeProgressControls();
     initializeAddNotePage();
@@ -814,6 +848,7 @@ function initializeApp() {
     initializeAddCategoryPage();
     initializeTaskPage();
     initializeNotesPage();
+    initializeHomePage();
 }
 
 if (document.readyState === "loading") {
