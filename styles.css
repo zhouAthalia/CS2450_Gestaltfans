@@ -46,12 +46,17 @@ body {
 
 .saved-task-card {
   width: 100%;
-  min-height: 86px;
+  min-height: 100px;
   margin-bottom: 12px;
-  padding: 10px 18px;
+  padding: 14px 150px 14px 18px;
   background: var(--white);
-  border: 1px solid var(--black);
   color: var(--black);
+  position: relative;
+  padding-right: 150px;
+}
+
+.saved-task-card:hover {
+  background: var(--accent);
 }
 
 .saved-task-row {
@@ -108,10 +113,13 @@ body {
 }
 
 .saved-task-difficulty {
-    margin: 6px 0 0 76px;
-    font-size: 22px;
-    letter-spacing: 3px;
-    color: #bdbdbd;
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: #bdbdbd;
 }
 
 .saved-task-difficulty .filled {
@@ -212,10 +220,14 @@ body {
   justify-content: space-between;
   gap: 18px;
   align-items: center;
-  background: var(--accent);
+  background: var(--white);
   font-size: 30px;
   font-weight: 600;
   overflow-wrap: anywhere;
+}
+
+.saved-category-card:hover {
+  background: var(--accent);
 }
 
 .saved-category-name {
@@ -231,7 +243,12 @@ body {
 }
 
 .saved-task-actions {
-  margin: 10px 0 0 76px;
+  position: absolute;
+  right: 18px;
+  top: 50px;
+  margin: 0;
+  display: flex;
+  gap: 8px;
 }
 
 .item-action {
@@ -459,6 +476,7 @@ body {
   font-size: 40px;
   line-height: 40px;
   white-space: nowrap;
+  
 }
 
 /* Smaller list and section text (Inter, 30px) */
@@ -477,7 +495,7 @@ body {
   position: absolute;
   width: 666px;
   height: 90px;
-  background: var(--accent);
+  background: var(--white);
   display: flex;
   align-items: center;
   padding-left: 22px;
@@ -496,7 +514,7 @@ body {
   gap: 8px;
   height: 54px;
   padding: 0 12px 0 10px;
-  background: var(--accent);
+  background: #E3F4EB;
   border: none;
   border-radius: 10px;
   font-family: var(--font);
@@ -832,8 +850,6 @@ body {
   min-width: 0;            /* lets columns shrink instead of overflowing */
 }
 
-.col-tasks{ border-right: 1px solid var(--black); }  /* vertical divider between the two columns */
-
 .col-notes {
   display: flex;
   flex-direction: column;
@@ -887,23 +903,22 @@ body {
 /* ---------- Tasks / Notes pages ---------- */
 
 /* Filter bar replaces the old absolute .panel + title + dropdown */
-.filter-bar {
+/* .filter-bar {
   display: flex;
   align-items: center;
   gap: 24px;
   padding: 12px 24px;
-  border-bottom: 1px solid var(--black);
 }
 
 .filter-bar .title { position: static; font-size: 28px; line-height: 1.2; }
 
 .filter-bar .dropdown {
-  position: relative;       /* was absolute; ul still anchors to it */
+  position: relative;       /* was absolute; ul still anchors to it 
   width: 260px;
   height: 52px;
 }
 
-.filter-bar + .columns { min-height: calc(100vh - 190px); }
+.filter-bar + .columns { min-height: calc(100vh - 190px); } */
 
 /* Padding wrapper for plain rows (notes page) */
 .col-body { padding: 0 24px; }
@@ -970,7 +985,6 @@ body {
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  border: 1px solid var(--black);
   background: var(--white);
   color: var(--black);
   font: inherit;
@@ -1070,3 +1084,20 @@ body {
 }
 
 .home-task-empty a { color: inherit; }
+
+/* ---------- Tasks / Notes pages: mint bubbles ---------- */
+
+.columns .col {
+  display: flex;
+  flex-direction: column;
+}
+
+.columns .task-list,
+.columns .category-list,
+.columns .note-list {
+  flex: 1;
+  margin: 0 24px 24px;
+  padding: 20px;
+  background: #E3F4EB;
+  border-radius: 12px;
+}
