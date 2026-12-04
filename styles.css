@@ -11,7 +11,7 @@
   --feed: #fff;
   --star: #b3262e;
   --line: #e4e4e4;
-  --finish-off: #d2d2d2;
+  --finish-off: #9edfbd;
   --finish-on: #ABDFC4;
   --toast: #ABDFC4;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -33,16 +33,6 @@ body {
 
 /* ---------- Saved task workflow ---------- */
 
-.task-list {
-  position: absolute;
-  left: 16px;
-  top: 424px;
-  width: 683px;
-  height: 570px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  z-index: 2;
-}
 
 .saved-task-card {
   width: 100%;
@@ -112,7 +102,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-.saved-task-difficulty {
+.saved-task-difficulty, .saved-note-difficulty {
   position: absolute;
   right: 18px;
   top: 14px;
@@ -198,17 +188,6 @@ body {
 .completed-task {
   text-decoration: line-through;
   opacity: 0.6;
-}
-
-.category-list {
-  position: absolute;
-  left: 741px;
-  top: 416px;
-  width: 666px;
-  height: 570px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  z-index: 2;
 }
 
 .saved-category-card {
@@ -385,14 +364,6 @@ body {
   height: 62px;
 }
 
-.thumb {
-  position: static;
-  left: 84px;
-  top: 36px;
-  width: 84px;
-  height: 84px;
-}
-
 .level {
   position: static;
   margin: 0;
@@ -566,10 +537,6 @@ body {
   cursor: pointer;
 }
 
-.finish.is-on {
-  background: var(--finish-on);
-}
-
 /* ---------- Dropdowns (checkable lists, open/close on click) ---------- */
 
 .dropdown {
@@ -592,7 +559,7 @@ body {
   align-items: center;
   justify-content: space-between;
   height: 100%;
-  padding: 0 14px;
+  padding: 20px 14px;
   font-family: var(--font);
   font-size: 20px;
   font-weight: 600;
@@ -628,7 +595,7 @@ body {
   left: -1px;
   right: -1px;
   margin: 0;
-  padding: 8px 14px;
+  padding: 20px 14px;
   list-style: none;
   background: var(--white);
   border: 1px solid var(--line);
@@ -773,10 +740,6 @@ body {
   line-height: 1.25;
 }
 
-.field--filled {
-  font-size: 45px;
-}
-
 /* ---------- Toast messages ---------- */
 
 .toast {
@@ -806,18 +769,6 @@ body {
   color: var(--black);
   cursor: pointer;
 }
-
-/* ---------- Homepage notes ---------- */
-
-.note-list {
-  position: absolute;
-  left: 0;
-  top: 0;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
 /* ---------- Home: notes box ---------- */
 
 .notes-box {
@@ -830,12 +781,8 @@ body {
 
 .columns .notes-box .cell {
   margin: 0 0 20px;               /* cancels the old side margins inside the box */
+  padding: 30px;
 }
-
-.columns .notes-box .cell:last-child {
-  margin-bottom: 0;
-}
-
 
 /* ---------- Home screen: fluid two-column layout ---------- */
 .columns {
@@ -848,11 +795,6 @@ body {
 .col {
   flex: 1;
   min-width: 0;            /* lets columns shrink instead of overflowing */
-}
-
-.col-notes {
-  display: flex;
-  flex-direction: column;
 }
 
 .col-header {
@@ -920,33 +862,12 @@ body {
 
 .filter-bar + .columns { min-height: calc(100vh - 190px); } */
 
-/* Padding wrapper for plain rows (notes page) */
-.col-body { padding: 0 24px; }
 
-/* app.js fills these lists, so let them flow instead of sitting at fixed spots */
-.columns .task-list,
-.columns .category-list {
-  position: static;
-  width: auto;
-  height: auto;
-  overflow: visible;
-  padding: 0 24px;
-}
 
 /* Keep checkmarks a sensible size inside .columns */
 .columns .task-check::after { font-size: 28px; }
 
 /* ---------- Home: task bubbles ---------- */
-
-.col-tasks {
-  display: flex;
-  flex-direction: column;
-}
-
-.col-tasks .col-header {
-  border-bottom: none;            /* removes the line under "Tasks" */
-}
-
 .task-group {
   margin: 0 24px 20px;            /* 20px gap between the two bubbles */
   padding: 20px;
@@ -962,10 +883,6 @@ body {
 .col-tasks .task-group .row:last-child {
   margin-bottom: 0;               /* no extra space at the bottom of a bubble */
 }
-
-.home .col-tasks {
-  border-right: none;
-}
   
 /* ---------- Saved notes workflow ---------- */
 .columns .note-list {
@@ -980,7 +897,9 @@ body {
 
 .saved-note-card {
   width: 100%;
-  padding: 18px 22px;
+  position: relative;
+  min-height: 100px;
+  padding: 14px 150px 14px 22px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -997,7 +916,10 @@ body {
 }
 
 .saved-note-actions {
-  align-self: flex-end;
+  position: absolute;
+  right: 18px;
+  top: 50px;
+  margin: 0;
 }
 
 .saved-note-title {
@@ -1006,6 +928,15 @@ body {
   overflow-wrap: anywhere;
 }
 
+.saved-note-difficulty {
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: #bdbdbd;
+}
+
+.saved-note-difficulty .filled {
+  color: var(--star);
+}
 .saved-note-details,
 .saved-note-category {
   font-size: 18px;
@@ -1036,7 +967,7 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--white);
+  background: var(#ffe1e1);
   border: 2px solid var(--black);
   border-radius: 10px;
   color: var(--black);
@@ -1054,7 +985,7 @@ body {
 
 .exit-btn:hover,
 .exit-btn:focus-visible {
-  background: #ffe1e1;
+  background: #e71515;
 }
 
 /* ---------- Home: saved tasks inside the task bubbles ---------- */
@@ -1093,11 +1024,34 @@ body {
 }
 
 .columns .task-list,
-.columns .category-list,
 .columns .note-list {
   flex: 1;
   margin: 0 24px 24px;
   padding: 20px;
   background: #E3F4EB;
   border-radius: 12px;
+}
+
+.columns .category-list{ 
+  flex: 1;
+  margin: 0 24px 24px;
+  padding: 20px;
+  background: #E3F4EB;
+  border-radius: 12px;
+}
+
+/* ---------- Tasks / Notes pages: 70% / 30% columns (home page not affected) ---------- */
+
+.columns .col:has(.task-list),
+.columns .col:has(.note-list) {
+  flex: 7 1 0;
+}
+
+.columns .col:has(.category-list) {
+  flex: 3 1 0;
+}
+
+/* The narrower category column: let the header wrap if the button doesn't fit */
+.columns .col:has(.category-list) .col-header {
+  flex-wrap: wrap;
 }

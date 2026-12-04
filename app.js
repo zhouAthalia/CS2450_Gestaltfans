@@ -343,6 +343,19 @@ function initializeNotesPage() {
         title.textContent = note.title;
         card.appendChild(title);
 
+        const difficulty = document.createElement("div");
+        const difficultyValue = Number(note.difficulty) || 0;
+        difficulty.className = "saved-note-difficulty";
+        difficulty.setAttribute("aria-label", `Difficulty: ${difficultyValue} out of 5`);
+
+        for (let index = 0; index < 5; index++) {
+            const star = document.createElement("span");
+            star.textContent = "★";
+            star.className = index < difficultyValue ? "filled" : "";
+            difficulty.appendChild(star);
+        }
+        card.appendChild(difficulty);
+        
         if (note.details) {
             const details = document.createElement("span");
             details.className = "saved-note-details";
