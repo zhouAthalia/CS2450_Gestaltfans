@@ -14,8 +14,9 @@
   --finish-off: #9edfbd;
   --finish-on: #ABDFC4;
   --toast: #ABDFC4;
+  /* Inter is loaded by every page, so use it consistently throughout the UI. */
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-label: "SF Pro Display", -apple-system, "Segoe UI", system-ui, sans-serif;
+  --font-label: var(--font);
 }
 
 *,
@@ -350,12 +351,18 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2;
+  gap: 4px;
   text-decoration: none;
   color: var(--black);
-  font-family: var(--font-label);
+  font-family: var(--font);
   font-weight: 600;
-  font-size: 19px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.nav-tile span {
+  font: inherit;
+  line-height: inherit;
 }
 
 .nav-icon--home  { width: 62px; height: 24px; }
@@ -471,7 +478,7 @@ body {
 .title {
   position: absolute;
   margin: 0;
-  font-family: var(--font-label);
+  font-family: var(--font);
   font-weight: 600;
   font-size: 40px;
   line-height: 40px;
@@ -556,7 +563,7 @@ body {
   border: none;
   border-radius: 20px;
   background: var(--finish-off);
-  font-family: var(--font-label);
+  font-family: var(--font);
   font-weight: 600;
   font-size: 45px;
   line-height: 1.1;
@@ -789,7 +796,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-label);
+  font-family: var(--font);
   font-weight: 600;
   font-size: 40px;
 }
@@ -800,7 +807,7 @@ body {
   top: 10px;
   background: none;
   border: none;
-  font-family: var(--font-label);
+  font-family: var(--font);
   font-weight: 600;
   font-size: 34px;
   color: var(--black);
@@ -817,27 +824,6 @@ body {
   margin: 0;
   padding: 0;
 }
-
-/* ---------- Home: notes box ---------- */
-
-.notes-box {
-  flex: 1;
-  margin: 0 24px 24px;
-  padding: 20px;
-  background: #E3F4EB;
-  border-radius: 12px;
-}
-
-.columns .notes-box .cell {
-  margin: 0 0 20px;               /* cancels the old side margins inside the box */
- padding: 30px;
-
-}
-
-.columns .notes-box .cell:last-child {
-  margin-bottom: 0;
-}
-
 
 /* ---------- Home screen: fluid two-column layout ---------- */
 .columns {
@@ -1038,6 +1024,135 @@ body {
   font-weight: 600;
 }
 
+/* ---------- Consistent typography ----------
+   Keep the same type scale on the home, task, note, and form screens. */
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: var(--font);
+}
+
+.title {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.text {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.nav-tile {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.level,
+.xp {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.feed-btn,
+.next-day-btn,
+.item-action {
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.add-btn {
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.add-btn--sm {
+  font-size: 16px;
+}
+
+.finish {
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.dropdown summary,
+.dropdown label {
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.dropdown--lg summary {
+  font-size: 18px;
+}
+
+.row-label,
+.card-title,
+.cell {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.field {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.field--filled {
+  font-size: 20px;
+}
+
+.saved-task-title,
+.saved-note-title {
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.saved-task-details,
+.saved-task-category,
+.saved-task-date,
+.saved-note-details,
+.saved-note-category {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.saved-task-difficulty,
+.saved-note-difficulty {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.task-empty,
+.category-empty,
+.note-empty {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.task-confirmation,
+.category-confirmation,
+.note-confirmation,
+.toast {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+/* The fluid home layout has its own smaller scale, but follows the same ratio. */
+.columns .title {
+  font-size: 24px;
+}
+
+.columns .text,
+.columns .row-label {
+  font-size: 18px;
+}
+
+.columns .cell {
+  font-size: 18px;
+}
+
 /* ---------- Exit button on add/edit forms ---------- */
 .exit-btn {
   position: absolute;
@@ -1090,13 +1205,46 @@ body {
 
 .home-task-stars .filled { color: var(--star); }
 
-.home-task-empty {
+.home-task-empty,
+.home-note-empty {
   margin: 0;
   font-size: 20px;
   font-weight: 600;
+  line-height: 1.4;
 }
 
-.home-task-empty a { color: inherit; }
+.home-task-empty a,
+.home-note-empty a {
+  display: block;
+  color: inherit;
+}
+
+/* Keep the notes panel shaped and spaced like the tasks panel. */
+.home-note-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 24px 24px;
+  padding: 20px;
+  background: #E3F4EB;
+  border-radius: 12px;
+}
+
+.home-note-list .cell {
+  position: static;
+  width: auto;
+  height: auto;
+  min-height: 40px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
 
 /* ---------- Tasks / Notes pages: mint bubbles ---------- */
 
@@ -1113,4 +1261,40 @@ body {
   padding: 20px;
   background: #E3F4EB;
   border-radius: 12px;
+}
+
+/* Match the dedicated Tasks and Notes screens to the homepage treatment. */
+.columns .col-header {
+  padding: 16px 24px;
+  margin-bottom: 16px;
+}
+
+.columns .col-header .title {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.columns .col-header .add-btn {
+  height: 40px;
+  font-size: 18px;
+}
+
+.columns .col-header .add-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.columns .task-empty,
+.columns .note-empty,
+.columns .category-empty {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.columns .task-empty a,
+.columns .note-empty a,
+.columns .category-empty a {
+  color: inherit;
 }
