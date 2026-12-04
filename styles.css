@@ -830,6 +830,8 @@ body {
 
 .columns .notes-box .cell {
   margin: 0 0 20px;               /* cancels the old side margins inside the box */
+ padding: 30px;
+
 }
 
 .columns .notes-box .cell:last-child {
