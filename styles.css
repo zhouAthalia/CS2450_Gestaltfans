@@ -1205,13 +1205,19 @@ select {
 
 .home-task-stars .filled { color: var(--star); }
 
-.home-task-empty {
+.home-task-empty,
+.home-note-empty {
   margin: 0;
   font-size: 20px;
   font-weight: 600;
+  line-height: 1.4;
 }
 
-.home-task-empty a { color: inherit; }
+.home-task-empty a,
+.home-note-empty a {
+  display: block;
+  color: inherit;
+}
 
 /* Keep the notes panel shaped and spaced like the tasks panel. */
 .home-note-list {
@@ -1239,15 +1245,6 @@ select {
   overflow-wrap: anywhere;
   cursor: pointer;
 }
-
-.home-note-empty {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.home-note-empty a { color: inherit; }
 
 /* ---------- Tasks / Notes pages: mint bubbles ---------- */
 
