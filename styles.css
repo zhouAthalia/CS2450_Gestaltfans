@@ -34,16 +34,6 @@ body {
 
 /* ---------- Saved task workflow ---------- */
 
-.task-list {
-  position: absolute;
-  left: 16px;
-  top: 424px;
-  width: 683px;
-  height: 570px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  z-index: 2;
-}
 
 .saved-task-card {
   width: 100%;
@@ -113,7 +103,7 @@ body {
   overflow-wrap: anywhere;
 }
 
-.saved-task-difficulty {
+.saved-task-difficulty, .saved-note-difficulty {
   position: absolute;
   right: 18px;
   top: 14px;
@@ -199,17 +189,6 @@ body {
 .completed-task {
   text-decoration: line-through;
   opacity: 0.6;
-}
-
-.category-list {
-  position: absolute;
-  left: 741px;
-  top: 416px;
-  width: 666px;
-  height: 570px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  z-index: 2;
 }
 
 .saved-category-card {
@@ -392,14 +371,6 @@ body {
   height: 62px;
 }
 
-.thumb {
-  position: static;
-  left: 84px;
-  top: 36px;
-  width: 84px;
-  height: 84px;
-}
-
 .level {
   position: static;
   margin: 0;
@@ -571,10 +542,6 @@ body {
   padding: 0 10px;
   text-align: center;
   cursor: pointer;
-}
-
-.finish.is-on {
-  background: var(--finish-on);
 }
 
 /* ---------- Dropdowns (checkable lists, open/close on click) ---------- */
@@ -780,10 +747,6 @@ body {
   line-height: 1.25;
 }
 
-.field--filled {
-  font-size: 45px;
-}
-
 /* ---------- Toast messages ---------- */
 
 .toast {
@@ -836,11 +799,6 @@ body {
 .col {
   flex: 1;
   min-width: 0;            /* lets columns shrink instead of overflowing */
-}
-
-.col-notes {
-  display: flex;
-  flex-direction: column;
 }
 
 .col-header {
@@ -925,16 +883,6 @@ body {
 .columns .task-check::after { font-size: 28px; }
 
 /* ---------- Home: task bubbles ---------- */
-
-.col-tasks {
-  display: flex;
-  flex-direction: column;
-}
-
-.col-tasks .col-header {
-  border-bottom: none;            /* removes the line under "Tasks" */
-}
-
 .task-group {
   margin: 0 24px 20px;            /* 20px gap between the two bubbles */
   padding: 20px;
@@ -950,10 +898,6 @@ body {
 .col-tasks .task-group .row:last-child {
   margin-bottom: 0;               /* no extra space at the bottom of a bubble */
 }
-
-.home .col-tasks {
-  border-right: none;
-}
   
 /* ---------- Saved notes workflow ---------- */
 .columns .note-list {
@@ -968,7 +912,9 @@ body {
 
 .saved-note-card {
   width: 100%;
-  padding: 18px 22px;
+  position: relative;
+  min-height: 100px;
+  padding: 14px 150px 14px 22px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -985,7 +931,10 @@ body {
 }
 
 .saved-note-actions {
-  align-self: flex-end;
+  position: absolute;
+  right: 18px;
+  top: 50px;
+  margin: 0;
 }
 
 .saved-note-title {
@@ -1003,7 +952,6 @@ body {
 .saved-note-difficulty .filled {
   color: var(--star);
 }
-
 .saved-note-details,
 .saved-note-category {
   font-size: 18px;
@@ -1254,7 +1202,6 @@ select {
 }
 
 .columns .task-list,
-.columns .category-list,
 .columns .note-list {
   flex: 1;
   margin: 0 24px 24px;
@@ -1263,38 +1210,26 @@ select {
   border-radius: 12px;
 }
 
-/* Match the dedicated Tasks and Notes screens to the homepage treatment. */
-.columns .col-header {
-  padding: 16px 24px;
-  margin-bottom: 16px;
+.columns .category-list{ 
+  flex: 1;
+  margin: 0 24px 24px;
+  padding: 20px;
+  background: #E3F4EB;
+  border-radius: 12px;
 }
 
-.columns .col-header .title {
-  font-size: 28px;
-  line-height: 1.2;
+/* ---------- Tasks / Notes pages: 70% / 30% columns (home page not affected) ---------- */
+
+.columns .col:has(.task-list),
+.columns .col:has(.note-list) {
+  flex: 7 1 0;
 }
 
-.columns .col-header .add-btn {
-  height: 40px;
-  font-size: 18px;
+.columns .col:has(.category-list) {
+  flex: 3 1 0;
 }
 
-.columns .col-header .add-icon {
-  width: 24px;
-  height: 24px;
-}
-
-.columns .task-empty,
-.columns .note-empty,
-.columns .category-empty {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.columns .task-empty a,
-.columns .note-empty a,
-.columns .category-empty a {
-  color: inherit;
+/* The narrower category column: let the header wrap if the button doesn't fit */
+.columns .col:has(.category-list) .col-header {
+  flex-wrap: wrap;
 }

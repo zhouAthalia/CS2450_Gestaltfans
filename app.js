@@ -363,6 +363,7 @@ function initializeNotesPage() {
             difficulty.appendChild(star);
         }
         card.appendChild(difficulty);
+        
 
         if (note.details) {
             const details = document.createElement("span");
