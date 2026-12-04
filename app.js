@@ -262,7 +262,11 @@ function initializeNotesPage() {
         if (categories.length === 0) {
             const empty = document.createElement("p");
             empty.className = "category-empty";
-            empty.textContent = "No categories have been added yet.";
+            empty.append("No categories have been added yet. ");
+            const link = document.createElement("a");
+            link.href = "add-category-note.html";
+            link.textContent = "Add your first category!";
+            empty.appendChild(link);
             categoryList.appendChild(empty);
         }
 
@@ -330,7 +334,11 @@ function initializeNotesPage() {
     if (notes.length === 0) {
         const empty = document.createElement("p");
         empty.className = "note-empty";
-        empty.textContent = "No notes have been added yet.";
+        empty.append("No notes have been added yet. ");
+        const link = document.createElement("a");
+        link.href = "add-note.html";
+        link.textContent = "Add your first note!";
+        empty.appendChild(link);
         noteList.appendChild(empty);
     }
 
@@ -356,6 +364,7 @@ function initializeNotesPage() {
         }
         card.appendChild(difficulty);
         
+
         if (note.details) {
             const details = document.createElement("span");
             details.className = "saved-note-details";
@@ -548,7 +557,11 @@ function initializeTaskPage() {
         if (categories.length === 0) {
             const emptyCategories = document.createElement("p");
             emptyCategories.className = "category-empty";
-            emptyCategories.textContent = "No categories have been added yet.";
+            emptyCategories.append("No categories have been added yet. ");
+            const link = document.createElement("a");
+            link.href = "add-category-task.html";
+            link.textContent = "Add your first category!";
+            emptyCategories.appendChild(link);
             categoryList.appendChild(emptyCategories);
         }
 
@@ -647,7 +660,11 @@ function initializeTaskPage() {
     if (tasks.length === 0) {
         const empty = document.createElement("p");
         empty.className = "task-empty";
-        empty.textContent = "No tasks have been added yet.";
+        empty.append("No tasks have been added yet. ");
+        const link = document.createElement("a");
+        link.href = "add-task.html";
+        link.textContent = "Add your first task!";
+        empty.appendChild(link);
         taskList.appendChild(empty);
         return;
     }
@@ -840,7 +857,7 @@ function renderHomeTasks() {
 
         const empty = document.createElement("p");
         empty.className = "home-task-empty";
-        empty.append("No tasks yet. ");
+        empty.append("No tasks have been added yet. ");
         const link = document.createElement("a");
         link.href = "add-task.html";
         link.textContent = "Add your first task!";
@@ -938,8 +955,12 @@ function initializeHomePage() {
 
     if (notes.length === 0) {
         const empty = document.createElement("p");
-        empty.className = "note-empty";
-        empty.textContent = "No notes have been added yet.";
+        empty.className = "home-note-empty";
+        empty.append("No notes have been added yet. ");
+        const link = document.createElement("a");
+        link.href = "add-note.html";
+        link.textContent = "Add your first note!";
+        empty.appendChild(link);
         homeNotes.appendChild(empty);
         return;
     }
@@ -948,8 +969,6 @@ function initializeHomePage() {
     [...notes].reverse().forEach((note) => {
         const cell = document.createElement("div");
         cell.className = "cell";
-        cell.style.position = "static";      // stack inside the container
-        cell.style.marginBottom = "16px";    // space between notes
         const categories = Array.isArray(note.categories) && note.categories.length > 0
             ? ` (${note.categories.join(", ")})`
             : "";
